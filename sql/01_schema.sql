@@ -1,6 +1,6 @@
 -- =====================================================================
 -- 01_schema.sql  ·  Tables of the FOMC tone database (DuckDB)
--- Loaded by scripts/build_database.py; every table is rebuilt from the
+-- Loaded by src/fomc_tone/database.py; every table is rebuilt from the
 -- files in data/raw and data/processed, so the database is disposable.
 -- =====================================================================
 
