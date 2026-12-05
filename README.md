@@ -10,7 +10,7 @@ Python · scikit-learn · XGBoost · PyTorch (TextCNN, BiLSTM) · statsmodels ·
 * 📄 **Research Paper:** [**Read the full PDF (`paper/paper.pdf`)**](paper/paper.pdf) *(IMRAD, ZHAW thesis layout, ~40 pages with appendix, 35 references)* · [LaTeX sources (`paper/`)](paper/)
 * 🐍 **Python Notebooks:** [01 EDA](notebooks/01_data_and_eda.ipynb) · [02 Tone Classification (ML/DL)](notebooks/02_tone_classification.ipynb) · [03 Treasury Yields Event Study](notebooks/03_tone_and_treasury_yields.ipynb) · [04 SQL Analysis](notebooks/04_sql_analysis.ipynb)
 * 📦 **Python Source Code:** [`src/fomc_tone/`](src/fomc_tone/) *(reusable package)* · [`tests/`](tests/) *(pytest unit tests)*
-* 🗄️ **SQL Scripts (DuckDB):** [`sql/`](sql/) *(schema, data quality, event views, analytical queries)*
+* 🗄️ **SQL:** [**SQL showcase with queries and results**](SQL_SHOWCASE.md) · [`sql/`](sql/) *(schema, data-quality checks, event-study views, analytical queries)* · [notebook 04](notebooks/04_sql_analysis.ipynb)
 
 ---
 
@@ -33,7 +33,19 @@ When the Federal Reserve's statement sounds more **hawkish** than the previous o
 |---|---|
 | **Stage 1: classification** | 2,325 hand-labeled FOMC sentences (Shah, Paturi & Chava, 2023). 9 models (incl. a corrected rule lexicon) are evaluated on (a) the 3 published random splits, (b) the same splits with exact and near duplicates removed, and (c) a chronological split (train 1996–2014, test 2015–2022). Paired bootstrap and McNemar tests between models; calibration; F1 by source. Published FinBERT/RoBERTa scores on the same test sets serve as external benchmarks. |
 | **Stage 2: market test** | All 225 FOMC statements (2000–2026) are scored. Hawkishness index H = (hawkish − dovish)/sentences. Surprise ΔH is measured against the **previous scheduled** statement. Outcome: **30-minute** change in 2/5/10-year Treasury futures yields (Jarociński & Karadi 2020 data, to Sep 2026). Control: **fed funds futures surprise (MP1)**. HC3 and HAC errors, within-regime permutation test, one pre-specified primary hypothesis, Holm/BH adjustments, a fully interacted regime test, and a policy-vs-information analysis with the S&P 500. Secondary: daily Treasury par yields 2000–2022. |
-| **SQL layer** | A DuckDB database with schema, data-quality checks, and views that rebuild the event data set (`LAG`, `ASOF JOIN`, `NTILE`, `QUALIFY`, rolling windows). Results are asserted equal to pandas. |
+
+### The SQL part
+The event-study data set is also rebuilt **entirely in SQL** (DuckDB, a Postgres-like engine) and checked against the pandas pipeline used in the paper. [**SQL_SHOWCASE.md**](SQL_SHOWCASE.md) shows each query with its question, code, real output and the techniques used.
+
+| Skill | Where |
+|---|---|
+| Schema design (primary and foreign keys, constraints) | [`sql/01_schema.sql`](sql/01_schema.sql) |
+| Data-quality checks (anti-joins, duplicate and gap detection) | [`sql/02_data_quality.sql`](sql/02_data_quality.sql) |
+| Window functions: `LAG` over scheduled statements only, `NTILE`, rolling frames | [`sql/03_event_views.sql`](sql/03_event_views.sql), [`sql/04_analysis.sql`](sql/04_analysis.sql) |
+| `ASOF JOIN` (release date to the next trading day), `FILTER`, `QUALIFY`, CTEs | same files |
+| Verification: SQL results asserted equal to pandas | [notebook 04](notebooks/04_sql_analysis.ipynb) |
+
+Example finding from the SQL layer: on scheduled FOMC days the variance of the 2-year yield change is 1.6 times that of other days (5-year: 1.8), while 3-month and 6-month yields show no excess volatility.
 
 ### Repository
 ```
@@ -42,6 +54,7 @@ When the Federal Reserve's statement sounds more **hawkish** than the previous o
 │   ├── 02_tone_classification.ipynb       9 models, 3 random + chronological splits, de-duplication, paired tests, calibration
 │   ├── 03_tone_and_treasury_yields.ipynb  intraday event study 2000-2026, robustness, regimes, information effect, daily design
 │   └── 04_sql_analysis.ipynb              DuckDB database, data-quality checks, SQL vs pandas verification, analytical queries
+├── SQL_SHOWCASE.md          every query with question, code and real result (generated)
 ├── sql/                     01_schema · 02_data_quality · 03_event_views · 04_analysis
 ├── src/fomc_tone/           installable package (pip install -e .)
 │   ├── data.py              loaders and cleaning (incl. Jarocinski-Karadi surprises)
@@ -53,7 +66,7 @@ When the Federal Reserve's statement sounds more **hawkish** than the previous o
 │   ├── database.py          builds the DuckDB database and runs the sql/ files
 │   └── plotting.py          one consistent chart style
 ├── tests/                   16 pytest unit tests (no data download needed), run by GitHub Actions
-├── scripts/download_data.py fetches all raw data at pinned commits
+├── scripts/                 download_data.py (raw data at pinned commits), make_sql_showcase.py
 ├── data/                    README with every source + small processed files
 ├── figures/  results/       36 charts (PNG) and every table as CSV
 ├── paper/                   main.tex (ZHAW template), Chapters/, Tables/ (generated by make_tables.py), paper.pdf
