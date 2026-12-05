@@ -1,0 +1,17 @@
+\begin{table}[ht]\centering\small
+\caption{Intraday regressions for the ensemble tone surprise}\label{tab:reg}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}llcccc@{}}
+\toprule
+Maturity & Spec. & $z(\Delta H)$ & MP1 & pc1 & $R^2$ \\
+\midrule
+2Y & (A) tone only & 0.54$^{*}$ (0.32) &  &  & 0.013 \\
+2Y & (B) + MP1 & 0.52 (0.32) & 0.41$^{***}$ (0.09) &  & 0.108 \\
+2Y & (C) + pc1 & $-0.09$ (0.17) &  & 0.82$^{***}$ (0.07) & 0.750 \\
+5Y & (B) + MP1 & 0.16 (0.33) & 0.32$^{***}$ (0.09) &  & 0.055 \\
+5Y & (C) + pc1 & $-0.39$$^{*}$ (0.22) &  & 0.74$^{***}$ (0.08) & 0.575 \\
+10Y & (B) + MP1 & $-0.01$ (0.35) & 0.17$^{**}$ (0.07) &  & 0.025 \\
+10Y & (C) + pc1 & $-0.38$ (0.31) &  & 0.49$^{***}$ (0.07) & 0.395 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Dependent variable: 30-minute change in the Treasury futures yield (bp), 212 statements. MP1 and pc1 are in bp; $z(\Delta H)$ in standard deviations. HC3 standard errors in parentheses; $^{*}$, $^{**}$, $^{***}$: $p<0.1$, $p<0.05$, $p<0.01$. Specification (A), tone only, is shown for the 2-year maturity.
+\end{table}

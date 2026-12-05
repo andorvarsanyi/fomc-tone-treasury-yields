@@ -1,0 +1,32 @@
+# downloaded inputs (re-create with: python scripts/download_data.py)
+data/raw/
+# fitted models and the experiment cache (re-create by running notebook 02)
+models/
+results/sentence_experiments.joblib
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+.DS_Store
+
+# derived files that contain CC BY-NC text from Shah et al. (2023): re-created by notebook 02,
+# not redistributed here (see data/README.md)
+data/processed/minutes_sentence_predictions.csv.gz
+data/processed/presconf_sentence_predictions.csv.gz
+# the DuckDB database is rebuilt by notebook 04
+data/fomc.duckdb
+paper/*.lof
+paper/*.lot
+paper/**/*.aux
+paper/main.pdf

@@ -1,0 +1,39 @@
+Output of the full training run (FORCE_RERUN from an empty repository, Dec 2026).
+
+=== split 5768: 1903 train / 476 test ===
+  LM dictionary + LR               test F1w 0.440  (3s)  {'clf__C': 1, 'clf__class_weight': 'balanced'}
+  TF-IDF + Logistic regression     test F1w 0.591  (55s)  {'clf__C': 10, 'clf__class_weight': 'balanced', 'tfidf__min_df': 1, 'tfidf__ngram_range': (1, 2)}
+  TF-IDF + Linear SVM              test F1w 0.565  (19s)  {'clf__C': 3, 'clf__class_weight': 'balanced', 'tfidf__min_df': 1, 'tfidf__ngram_range': (1, 2)}
+  TF-IDF + XGBoost                 test F1w 0.597  (225s)  {'clf__learning_rate': 0.1, 'clf__max_depth': 6, 'clf__n_estimators': 300}
+  TextCNN                          test F1w 0.605  (150s)  {'n_filters': 200, 'dropout': 0.5, 'freeze': False}
+  BiLSTM                           test F1w 0.601  (226s)  {'hidden': 128, 'dropout': 0.5, 'freeze': True}
+  Ensemble (soft vote)             test F1w 0.636
+
+=== split 78516: 1903 train / 476 test ===
+  LM dictionary + LR               test F1w 0.459  (3s)  {'clf__C': 0.1, 'clf__class_weight': 'balanced'}
+  TF-IDF + Logistic regression     test F1w 0.616  (47s)  {'clf__C': 100, 'clf__class_weight': 'balanced', 'tfidf__min_df': 1, 'tfidf__ngram_range': (1, 3)}
+  TF-IDF + Linear SVM              test F1w 0.603  (19s)  {'clf__C': 1, 'clf__class_weight': 'balanced', 'tfidf__min_df': 1, 'tfidf__ngram_range': (1, 3)}
+  TF-IDF + XGBoost                 test F1w 0.602  (221s)  {'clf__learning_rate': 0.1, 'clf__max_depth': 3, 'clf__n_estimators': 600}
+  TextCNN                          test F1w 0.629  (133s)  {'n_filters': 200, 'dropout': 0.5, 'freeze': True}
+  BiLSTM                           test F1w 0.624  (232s)  {'hidden': 128, 'dropout': 0.5, 'freeze': False}
+  Ensemble (soft vote)             test F1w 0.653
+
+=== split 944601: 1903 train / 476 test ===
+  LM dictionary + LR               test F1w 0.451  (3s)  {'clf__C': 1, 'clf__class_weight': 'balanced'}
+  TF-IDF + Logistic regression     test F1w 0.597  (47s)  {'clf__C': 10, 'clf__class_weight': 'balanced', 'tfidf__min_df': 1, 'tfidf__ngram_range': (1, 2)}
+  TF-IDF + Linear SVM              test F1w 0.585  (18s)  {'clf__C': 3, 'clf__class_weight': 'balanced', 'tfidf__min_df': 1, 'tfidf__ngram_range': (1, 2)}
+  TF-IDF + XGBoost                 test F1w 0.565  (222s)  {'clf__learning_rate': 0.1, 'clf__max_depth': 3, 'clf__n_estimators': 600}
+  TextCNN                          test F1w 0.625  (107s)  {'n_filters': 200, 'dropout': 0.5, 'freeze': False}
+  BiLSTM                           test F1w 0.558  (225s)  {'hidden': 64, 'dropout': 0.5, 'freeze': True}
+  Ensemble (soft vote)             test F1w 0.624
+
+=== split chrono: 1499 train / 826 test ===
+  LM dictionary + LR               test F1w 0.453  (3s)  {'clf__C': 1, 'clf__class_weight': 'balanced'}
+  TF-IDF + Logistic regression     test F1w 0.591  (34s)  {'clf__C': 3, 'clf__class_weight': 'balanced', 'tfidf__min_df': 1, 'tfidf__ngram_range': (1, 2)}
+  TF-IDF + Linear SVM              test F1w 0.601  (13s)  {'clf__C': 1, 'clf__class_weight': 'balanced', 'tfidf__min_df': 1, 'tfidf__ngram_range': (1, 2)}
+  TF-IDF + XGBoost                 test F1w 0.531  (172s)  {'clf__learning_rate': 0.1, 'clf__max_depth': 6, 'clf__n_estimators': 300}
+  TextCNN                          test F1w 0.605  (94s)  {'n_filters': 100, 'dropout': 0.5, 'freeze': True}
+  BiLSTM                           test F1w 0.569  (178s)  {'hidden': 128, 'dropout': 0.5, 'freeze': False}
+  Ensemble (soft vote)             test F1w 0.592
+
+all experiments done in 40.8 min

@@ -1,0 +1,14 @@
+\begin{table}[ht]\centering\small
+\caption{Is the ensemble coefficient larger than those of other measures? Paired bootstrap}\label{tab:bdiff}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}
+\toprule
+Difference in $\hat\beta$ & Estimate (bp) & 95\% CI & $p$ \\
+\midrule
+Ensemble $-$ LM net tone & 0.24 & [$-0.45$, 0.94] & 0.48 \\
+Ensemble $-$ Hawk/dove rule lexicon (published) & 0.47 & [$-0.39$, 1.35] & 0.31 \\
+Ensemble $-$ TF-IDF + logistic regression & 0.50 & [$-0.01$, 1.03] & 0.06 \\
+Ensemble $-$ TextCNN & 0.16 & [$-0.30$, 0.64] & 0.54 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize 5,000 bootstrap resamples of statements; both regressions (specification B) are re-estimated on each resample.
+\end{table}

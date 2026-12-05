@@ -1,0 +1,116 @@
+% !TEX root = ../main.tex
+
+\chapter{Additional tables and figures}\label{app:A}
+
+\begin{table}[ht]\centering\small
+\caption{Hyper-parameter grids and the values used for the final models}\label{tab:grid}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Model & Grid (tuned on training data) & Final model (refit on all labeled data) \\
+\midrule
+LM + LR & $C\in\{0.01,0.1,1,10\}$; class weight $\in\{$none, balanced$\}$ & $C=1$, balanced \\
+TF-IDF + LR & n-grams $\in\{(1,1),(1,2),(1,3)\}$; min.\ doc.\ freq.\ $\in\{1,2\}$; $C\in\{3,10,30,100,300\}$; class weight $\in\{$none, balanced$\}$ & bigrams, min.\ df 1, $C=10$, balanced \\
+TF-IDF + SVM & as LR; $C\in\{0.1,0.3,1,3,10\}$ & bigrams, min.\ df 1, $C=3$, balanced \\
+TF-IDF + XGBoost & trees $\in\{300,600\}$; depth $\in\{3,6\}$; $\eta\in\{0.05,0.1\}$; bigrams, min.\ df 2, subsample 0.8, column sample 0.5 & 600 trees, depth 3, $\eta=0.1$ \\
+TextCNN & filters per width $\in\{100,200\}$ (widths 3, 4, 5); embeddings static or fine-tuned; dropout 0.5 & 200 filters, fine-tuned, 8 epochs (best mean validation F1 0.644) \\
+BiLSTM & hidden units $\in\{64,128\}$; embeddings static or fine-tuned; dropout 0.5 & 128 units, fine-tuned, 8 epochs (best mean validation F1 0.625) \\
+Rule lexicons & no tuning & published code; corrected rules as in Chapter~\ref{ch:method} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize Classic models: 5-fold stratified CV on the training set, weighted F1. Neural networks: Adam ($10^{-3}$), batch 32, class-weighted cross-entropy, early stopping (patience 5, max.\ 30 epochs) on a stratified 20\% validation split; final configuration = best validation F1 averaged over the three splits.
+\end{table}
+
+\input{Tables/tab_paired}
+
+\input{Tables/tab_bdiff}
+
+\input{Tables/tab_daily}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.85\textwidth]{02_strict_evaluation.png}
+\caption{Each model evaluated on the published random splits, on near-duplicate-free test sets, and on the chronological split.}\label{fig:strict}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\begin{minipage}{0.47\textwidth}\centering
+\includegraphics[width=\textwidth]{02_calibration.png}
+\caption{Reliability diagram (test sentences pooled over the three splits).}\label{fig:calib}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}\centering
+\includegraphics[width=\textwidth]{02_f1_by_source.png}
+\caption{Weighted F1 by source document.}\label{fig:src}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.85\textwidth]{02_lr_top_ngrams.png}
+\caption{Largest logistic-regression coefficients for the hawkish and dovish classes (split 5768).}\label{fig:ngrams}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.85\textwidth]{02_nn_learning_curves.png}
+\caption{Training loss and validation F1 by epoch, split 5768; circles mark the epoch kept by early stopping.}\label{fig:nncurves}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.8\textwidth]{02_statement_example.png}
+\caption{Ensemble labels for the statement of 14 December 2016.}\label{fig:example}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.66\textwidth]{03_tone_correlations.png}
+\caption{Correlations of statement-to-statement tone changes across measures.}\label{fig:corr}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.85\textwidth]{03_rolling_beta.png}
+\caption{Exploratory: rolling coefficient (48-statement windows, dated at the midpoint), 95\% band. No window is significant after the Benjamini--Hochberg adjustment.}\label{fig:roll}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\textwidth]{03_permutation_test.png}
+\caption{Within-regime permutation distribution of the ensemble coefficient.}\label{fig:perm}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\textwidth]{03_auc_direction.png}
+\caption{AUC of tone surprises for the direction of the 30-minute 2-year move.}\label{fig:auc}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.9\textwidth]{03_dissimilarity_timeline.png}
+\caption{Lexical dissimilarity to the previous scheduled statement and the absolute 30-minute 2-year move.}\label{fig:distime}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\textwidth]{03_horse_race_daily.png}
+\caption{Secondary design: daily 2-year par yield, 2000 to 2022.}\label{fig:daily}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\textwidth]{03_placebo_days.png}
+\caption{Daily design: tone coefficient on days $t-2$ to $t+2$.}\label{fig:placebo}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.9\textwidth]{03_extension_minutes_presconf.png}
+\caption{Minutes (release day) and press conferences: tone coefficients, daily 2-year yield, 95\% CI.}\label{fig:ext}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.8\textwidth]{02_agreement_with_roberta.png}
+\caption{Cohen's $\kappa$ between each model and the published RoBERTa-large labels on unlabeled minutes and press-conference sentences.}\label{fig:kappa}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\textwidth]{04_sql_tone_terciles.png}
+\caption{SQL: mean 30-minute 2-year move by tone tercile and regime.}\label{fig:sql}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\textwidth]{01_statement_length.png}
+\caption{Length of FOMC statements by Chair.}\label{fig:stmtlen}
+\end{minipage}
+\end{figure}

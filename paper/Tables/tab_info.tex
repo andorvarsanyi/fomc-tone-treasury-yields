@@ -1,0 +1,14 @@
+\begin{table}[ht]\centering\small
+\caption{Tone surprises, stock prices, JK shocks and the forward-looking part of the policy surprise}\label{tab:info}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccccc@{}}
+\toprule
+& S\&P 500 & JK policy & JK information & pc1 $\perp$ MP1 & FF4 $\perp$ MP1 \\
+Tone measure & (\%) & shock (bp) & shock (bp) & (bp) & (bp) \\
+\midrule
+Ensemble & $-0.013$ (0.70) & 0.48 (0.17) & 0.29 (0.25) & 0.73 (0.03) & 0.44 (0.06) \\
+LM net tone & $-0.021$ (0.52) & $-0.13$ (0.65) & $-0.07$ (0.79) & 0.35 (0.24) & 0.09 (0.61) \\
+TF-IDF + LR & $-0.001$ (0.98) & 0.12 (0.74) & 0.10 (0.72) & 0.21 (0.56) & 0.11 (0.64) \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Coefficient on the standardized tone surprise ($p$-value in parentheses), 212 scheduled statements, 30-minute window, HC3 errors. S\&P 500 regression controls for MP1. Last two columns: residual of pc1 (or FF4) after a regression on MP1, i.e.\ the forward-looking surprise that the current-meeting surprise does not explain.
+\end{table}

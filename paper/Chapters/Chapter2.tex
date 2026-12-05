@@ -1,0 +1,83 @@
+% !TEX root = ../main.tex
+
+\chapter{Data}\label{ch:data}
+
+Table~\ref{tab:data} summarizes the inputs. All are public; the download script fetches the exact versions used here (Git repositories pinned to a commit).
+
+\begin{table}[ht]\centering\small
+\caption{Data sources}\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Data & Source & Coverage & Role \\
+\midrule
+Labeled sentences & \citet{shah2023}; CC BY-NC 4.0 & 2,325 sentences, 1996--2022 & train and test classifiers \\
+FOMC statements & federalreserve.gov (compiled corpus) & 225 statements, Feb 2000 to Sep 2026 & documents to score \\
+30-min FOMC surprises & \citet{jarocinski2020}, updated by the authors & every announcement 1988 to Sep 2026 & \textbf{main outcome}, policy-surprise control \\
+Treasury par yields & U.S.\ Department of the Treasury & daily, 1990--2022 & secondary outcome \\
+FOMC minutes, press conf.\ & \citet{shah2023}, with RoBERTa-large labels & 214 minutes, 63 press conf. & extension \\
+GloVe vectors & \citet{pennington2014} & 400k words, 300-d & neural-network input \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Labeled sentences}
+\citet{shah2023} collected FOMC meeting minutes, speeches by FOMC members and press-conference transcripts, kept sentences that mention monetary-policy topics, and had annotators label a sample as \emph{dovish} (easing bias, weak economy, subdued inflation), \emph{hawkish} (tightening bias, strong economy, inflation pressure) or \emph{neutral}. The annotation therefore mixes two kinds of statements: about the policy stance and about the economic outlook. They publish three random 80/20 train/test splits (random seeds 5768, 78516 and 944601), each with 1,903 training and 476 test sentences. Pooled, there are 2,325 unique sentences. In each split, 13 to 18 test sentences appear verbatim in the training set and more are near-copies. Chapter~\ref{ch:method} explains how I deal with this. No statement sentences are labeled.
+
+Table~\ref{tab:labels} shows the class balance: 48\% neutral, 27\% dovish, 25\% hawkish; speeches are the most neutral source. Sentence length is almost identical across classes (median 29 to 30 tokens), so classifiers must rely on content. The only preprocessing is light normalization: PDF hyphenation is re-joined, mis-encoded characters are repaired, quotes are unified and whitespace collapsed. I do not remove stop words or stem, because words such as \emph{not}, \emph{further} or \emph{below} carry policy meaning.
+
+\begin{table}[ht]\centering\small
+\caption{Labeled sentences by source and class}\label{tab:labels}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Source & Dovish & Hawkish & Neutral & Total \\
+\midrule
+Minutes & 317 (31\%) & 280 (27\%) & 430 (42\%) & 1,027 \\
+Speeches & 195 (20\%) & 235 (24\%) & 553 (56\%) & 983 \\
+Press conferences & 105 (33\%) & 68 (22\%) & 142 (45\%) & 315 \\
+\midrule
+All & 617 (27\%) & 583 (25\%) & 1,125 (48\%) & 2,325 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:words} shows the words that best separate hawkish from dovish sentences, measured by the log-odds ratio with an informative Dirichlet prior \citep{monroe2008}. Hawkish sentences talk about prices that \emph{rise}, \emph{higher} costs, \emph{pressures}, \emph{solid} growth and \emph{tightening}; dovish sentences about \emph{accommodative} policy, \emph{lower} and \emph{subdued} inflation, \emph{weaker} activity and \emph{downside} risks. Many are direction words whose meaning depends on the noun they modify: \emph{rising} inflation is hawkish, \emph{rising} unemployment dovish.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.68\textwidth]{01_distinctive_words.png}
+\caption{Most distinctive words of hawkish and dovish sentences (log-odds $z$-scores, \citealp{monroe2008}). Stop words are hidden in the chart but kept in all models.}\label{fig:words}
+\end{figure}
+
+\section{FOMC statements}
+The corpus contains every post-meeting statement from February 2000 to September 2026, scraped from federalreserve.gov and split into sentences, with the fed funds target and the rate decision. I keep the 225 main statements (213 after scheduled and 12 after unscheduled meetings). Administrative sentences (discount rate, voting procedures; 111) are excluded from all tone measures; the sentence announcing the rate decision (223) is excluded in the baseline, so that tone measures the language \emph{around} the decision, and included in a robustness check. Only 1,493 of the 2,956 statement sentences are unique: the FOMC re-uses boilerplate heavily. Statements grew from an average of 192 words under Greenspan to almost 800 words at the zero lower bound, and shrank again after 2018 (Figure~\ref{fig:stmtlen} in the appendix).
+
+\section{Market data}
+\paragraph{Intraday surprises (main).} \citet{jarocinski2020} compute, for every FOMC announcement, the change in futures prices from 10 minutes before to 20 minutes after the release (each end point is the median price over a 10-minute interval). I use the 2-, 5- and 10-year Treasury futures, expressed as yield changes in basis points; the current-meeting fed funds futures surprise MP1 (the Kuttner and GSS ``target'' surprise, in bp); the surprise in the fed funds futures for the meeting about three months ahead, FF4 (bp); their policy factor pc1, the first principal component of rate surprises up to one year ahead, scaled to bp; and the S\&P 500 move in the same window (percent). The data run to 16 September 2026. The 30-minute window ends before the press conference, which begins 30 minutes after the statement.
+
+\paragraph{Daily Treasury par yields (secondary).} The official par yield curve, 2 January 1990 to 23 December 2022, is used for a daily close-to-close event study (quotes are taken at about 3:30~p.m., after the 2:00~p.m.\ release). Three cleaning steps were needed: the file mixes two date formats (both month-first, confirmed by the strictly descending order of the file); one row without data (Columbus Day 2010) is removed; and the 3-month yield is missing on three days in December 2008 and left missing.
+
+\paragraph{Sample construction.} Table~\ref{tab:sample} reconciles every sample size used in the paper.
+
+\begin{table}[ht]\centering\small
+\caption{Sample construction}\label{tab:sample}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Sample & $n$ \\
+\midrule
+Main statements in the corpus, Feb 2000 to Sep 2026 & 225 \\
+\quad scheduled / unscheduled & 213 / 12 \\
+Scheduled statements with a previous scheduled statement (tone surprise defined) & 212 \\
+\quad \ldots\ matched to intraday surprise data: \textbf{main intraday sample} & 212 \\
+\quad \ldots\ plus unscheduled statements with tone change and JK data (robustness) & 222 \\
+All statement days, Feb 2000 to Dec 2022 (volatility comparison, Fig.~\ref{fig:vol}) & 195 \\
+Scheduled statements, Feb 2000 to Dec 2022 & 183 \\
+\quad \ldots\ with a tone surprise: \textbf{secondary daily sample} & 182 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the 195 statement days up to 2022, the variance of daily yield changes is about twice its level on other days for maturities from six months to seven years (Figure~\ref{fig:vol}). The SQL analysis (notebook 04) shows that, for scheduled meetings alone, the excess volatility is concentrated at maturities of one year and longer (variance ratios 1.2 to 1.8) and absent for bills: much of the short-end volatility on ``FOMC days'' comes from the twelve emergency meetings.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.78\textwidth]{01_fomc_day_volatility.png}
+\caption{Standard deviation of daily yield changes on all FOMC statement days and on all other days, February 2000 to December 2022.}\label{fig:vol}
+\end{figure}

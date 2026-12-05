@@ -1,0 +1,32 @@
+\begin{table}[ht]\centering\small
+\caption{Robustness of the ensemble coefficient (30-minute 2-year yield)}\label{tab:rob}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccc@{}}
+\toprule
+Check & $\hat\beta$ & s.e. & $p$ & $n$ \\
+\midrule
+Baseline: + MP1, HC3 & 0.52 & 0.32 & 0.11 & 212 \\
+Newey--West (HAC, 4 lags) & 0.52 & 0.31 & 0.09 & 212 \\
+No control & 0.54 & 0.32 & 0.09 & 212 \\
++ pc1 (absorbs path surprise) & $-0.09$ & 0.17 & 0.61 & 212 \\
++ MP1 + FF4 & $-0.05$ & 0.28 & 0.85 & 212 \\
+Decision sentence included in $H_t$ & 0.39 & 0.34 & 0.25 & 212 \\
+Unscheduled statements added & 0.37 & 0.39 & 0.35 & 222 \\
+Five largest $|\Delta y|$ dropped & 0.63 & 0.31 & 0.04 & 207 \\
+Probability-weighted index & 0.32 & 0.33 & 0.33 & 212 \\
+Redline tone & 0.62 & 0.33 & 0.06 & 212 \\
+Tone level instead of change & 0.61 & 0.26 & 0.02 & 212 \\
+Permutation test / block permutation & \multicolumn{2}{c}{--} & 0.10 / 0.12 & 212 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Added after external review}} \\
+Tone standardized within regime & 0.61 & 0.32 & 0.05 & 212 \\
+Excluding 2000--2002 & 0.26 & 0.43 & 0.54 & 189 \\
+Matched to daily sample (2000--2022) & 0.43 & 0.33 & 0.20 & 182 \\
+Net count (not divided by sentences) & 0.45 & 0.31 & 0.14 & 212 \\
+Corrected rule lexicon & 0.27 & 0.36 & 0.46 & 212 \\
+Unrestricted levels: $H_t$ & 0.69 & 0.33 & 0.04 & 212 \\
+Unrestricted levels: $H_{t-1}$ & $-0.38$ & 0.31 & 0.22 & 212 \\
+\quad Wald test $\beta(H_t)+\beta(H_{t-1})=0$ & \multicolumn{2}{c}{--} & 0.04 & 212 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize All rows: HC3 standard errors and MP1 as control unless stated. FF4: fed funds futures surprise for the meeting about three months ahead (bp). pc1: first principal component of the rate surprises up to one year ahead (bp). Unscheduled statements added: 10 of the 12 unscheduled statements have a tone change and JK intraday data, so $n=212+10$. Unrestricted levels: $H_t$ and $H_{t-1}$ scaled by the standard deviation of $\Delta H_t$; the change specification imposes $\beta(H_t)=-\beta(H_{t-1})$.
+\end{table}

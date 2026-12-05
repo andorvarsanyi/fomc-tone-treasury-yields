@@ -1,0 +1,22 @@
+\begin{table}[ht]\centering\small
+\caption{Secondary design: daily 2-year par yield, 2000--2022}\label{tab:daily}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccc@{}}
+\toprule
+Tone measure & + rate change & + rate change + MP1 & + rate change + $\Delta$3M \\
+& (main daily) & & (flagged: bad control) \\
+\midrule
+TF-IDF + XGBoost & 1.05 (0.07) & 0.88 (0.12) & 0.84 (0.28) \\
+BiLSTM & 0.74 (0.23) & 0.63 (0.26) & 0.65 (0.42) \\
+Hawk/dove rule lexicon (published) & 0.67 (0.28) & 0.55 (0.34) & 0.64 (0.38) \\
+Ensemble (probability-weighted) & 0.65 (0.28) & 0.62 (0.28) & 0.56 (0.47) \\
+TF-IDF + logistic regression & 0.40 (0.41) & 0.41 (0.41) & 0.25 (0.63) \\
+Ensemble (redline, exploratory) & 0.22 (0.68) & 0.19 (0.73) & 0.05 (0.92) \\
+Ensemble (primary) & 0.16 (0.78) & 0.19 (0.75) & 0.03 (0.96) \\
+TextCNN & 0.02 (0.98) & 0.21 (0.74) & 0.03 (0.96) \\
+TF-IDF + linear SVM & $-0.07$ (0.88) & $-0.04$ (0.94) & $-0.15$ (0.76) \\
+LM dictionary + LR & $-0.51$ (0.28) & $-0.47$ (0.31) & $-0.46$ (0.32) \\
+LM net tone & $-0.62$ (0.21) & $-0.41$ (0.41) & $-0.50$ (0.37) \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Coefficient on the standardized tone surprise (bp per s.d.; $p$-value in parentheses), 182 scheduled statements, HC3 errors. All Holm-adjusted $p$-values (11 measures) are at least 0.77 in the first column and 1.00 in the other two. The same-day 3-month bill change is itself a reaction to the announcement and is shown only for comparison with the first version of the study.
+\end{table}

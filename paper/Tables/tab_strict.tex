@@ -1,0 +1,21 @@
+\begin{table}[ht]\centering\small
+\caption{Stricter evaluations (weighted F1)}\label{tab:strict}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{3}{c}{Random splits (mean of 3)} & Chronological \\
+\cmidrule(lr){2-4}
+Model & all & \makecell{exact dup.\\ removed} & \makecell{near dup.\\ removed} & \makecell{train $\le$2014,\\ test 2015--22} \\
+\midrule
+Ensemble (soft vote) & 0.637 & 0.626 & 0.623 & 0.592 \\
+TextCNN & 0.620 & 0.610 & 0.607 & 0.605 \\
+TF-IDF + logistic regression & 0.601 & 0.590 & 0.587 & 0.591 \\
+BiLSTM & 0.594 & 0.590 & 0.589 & 0.569 \\
+TF-IDF + XGBoost & 0.588 & 0.575 & 0.572 & 0.531 \\
+TF-IDF + linear SVM & 0.584 & 0.572 & 0.568 & 0.601 \\
+Corrected rule lexicon (this study) & 0.562 & 0.561 & 0.557 & 0.553 \\
+Hawk/dove rule lexicon (published) & 0.497 & 0.494 & 0.494 & 0.487 \\
+Loughran--McDonald + LR & 0.450 & 0.447 & 0.445 & 0.453 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Exact duplicates per split: 13--18 of 476 test sentences; near duplicates (TF-IDF cosine $\ge0.9$, incl.\ exact): 17--25. Chronological split: 1,499 training and 826 test sentences.
+\end{table}

@@ -1,0 +1,13 @@
+% !TEX root = ../main.tex
+
+%----------------------------------------------------------------------------------------
+% ABSTRACT
+%----------------------------------------------------------------------------------------
+\begin{abstract}
+\addchaptertocentry{\abstractname}
+I compare dictionary, machine-learning and deep-learning measures of the hawkish or dovish tone of Federal Reserve communication, first on 2,325 hand-labeled sentences and then in a high-frequency event study of 212 scheduled FOMC statements from 2000 to 2026. Learned models classify stance better than the published finance dictionaries (weighted F1 0.58 to 0.64 vs.\ 0.45 to 0.50), also on duplicate-free and chronological test sets; a corrected version of the hawk/dove lexicon narrows the gap to about 0.04. A soft-voting ensemble of logistic regression, XGBoost, a convolutional network and a BiLSTM is on par with a fine-tuned FinBERT, and RoBERTa-large remains best. The learned statement tone indices track the policy cycle. In a 30-minute window around the release, controlling for the fed funds futures surprise, a one-standard-deviation hawkish tone surprise goes with a $+0.52$~bp change in the 2-year Treasury yield (95\% CI $-0.11$ to $+1.16$). The pre-specified hypothesis of a positive effect is therefore not supported at the 5\% level. The estimate is positive in most robustness checks and largest after 2015, but it halves when the short statements of 2000 to 2002 are excluded, no measure survives a multiple-testing adjustment, and the effect disappears once forward-looking rate surprises are controlled for. Tone does predict the part of the forward-looking surprise that the current-meeting surprise misses, which suggests that tone is part of the path news rather than separate information. Several results of a daily-data design, including an association between rewording and yield volatility, do not carry over to the clean intraday window. Better classifiers do not produce clearly better market signals; how surprises are defined and timed matters as much as the text model.
+
+\medskip\noindent\textbf{Keywords:} \keywordnames.
+
+\noindent\textbf{JEL classification:} E52, E58, G12, C45.
+\end{abstract}

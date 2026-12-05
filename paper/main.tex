@@ -1,0 +1,88 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Does the Tone of FOMC Statements Move Treasury Yields?
+% Andor Varsanyi, Banking and Finance MSc, ZHAW School of Management and Law
+%
+% Layout: ZHAW thesis template by Matteo Delucchi et al.
+% (https://github.com/matteodelucchi/ZHAW_thesis-template), CC BY-NC-SA 3.0,
+% based on the template by Steve Gunn and Sunil Patel.
+%
+% Build: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+% (or upload the whole paper/ folder to Overleaf and press "Recompile").
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+    11pt,
+    oneside,                   % one-sided layout for reading on screen
+    english,
+    singlespacing,
+    liststotoc,                % list of figures/tables in the table of contents
+    parskip,
+    headsepline,
+    consistentlayout,
+]{MastersDoctoralThesis}
+
+\input{preamble}
+
+%----------------------------------------------------------------------------------------
+% DOCUMENT INFORMATION
+%----------------------------------------------------------------------------------------
+\thesistitle{Does the Tone of FOMC Statements Move Treasury Yields? Dictionary, Machine-Learning and Deep-Learning Measures of Central Bank Tone}
+\thesistype{}
+\thesisdate{December 2026}
+\keywords{central bank communication, FOMC, text analysis, machine learning, CNN, high-frequency identification, Treasury yields}
+\author{Andor Varsanyi}
+\degree{Banking and Finance, MSc}
+\studyprogram{Banking and Finance, MSc}
+\studyprogramlink{}
+\supervisorA{}\supervisorAmail{}\supervisorAweb{}\supervisorAinfo{}
+\supervisorB{}\supervisorBmail{}\supervisorBweb{}\supervisorBinfo{}
+\university{Zurich University of Applied Sciences}
+\universitygerman{Zürcher Hochschule für Angewandte Wissenschaften}
+\unversityabbr{ZHAW}
+\department{School of Management and Law}
+\institute{}
+\group{}
+\universitylink{https://www.zhaw.ch/en/university/}
+\universitylinkgerman{https://www.zhaw.ch/de/university/}
+\departmentlink{https://www.zhaw.ch/en/sml/}
+\institutelink{}
+\grouplink{}
+
+\AtBeginDocument{
+\hypersetup{pdftitle=\ttitle}
+\hypersetup{pdfauthor=\authorname}
+\hypersetup{pdfkeywords=\keywordnames}
+}
+
+\begin{document}
+\frontmatter
+\pagestyle{plain}
+
+\include{Front/titlepage}
+\let\cleardoublepage\clearpage
+\include{Front/imprint}
+\include{Front/abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\pagestyle{thesis}
+
+\include{Chapters/Chapter1}   % Introduction and literature review
+\include{Chapters/Chapter2}   % Data
+\include{Chapters/Chapter3}   % Methodology
+\include{Chapters/Chapter4}   % Results
+\include{Chapters/Chapter5}   % Discussion
+\include{Chapters/Chapter6}   % Conclusion
+
+\appendix
+\include{Appendices/AppendixA}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliography{references}
+
+\end{document}

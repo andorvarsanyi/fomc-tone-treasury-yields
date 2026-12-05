@@ -1,0 +1,22 @@
+\begin{table}[ht]\centering\small
+\caption{Tone surprises and the 30-minute 2-year Treasury futures yield change, 2000--2026}\label{tab:horse}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lccccc@{}}
+\toprule
+Tone measure & $\hat\beta$ (s.e.) & $p$ & $p$ (Holm) & AUC & Level corr.\ FF \\
+\midrule
+Ensemble (redline, exploratory) & 0.62 (0.33) & 0.06 & 0.64 & 0.58 & -- \\
+TF-IDF + XGBoost & 0.58 (0.31) & 0.06 & 0.64 & 0.59 & 0.69 \\
+\textbf{Ensemble (primary)} & $\mathbf{0.52}$ (0.32) & \textbf{0.11} & 0.95 & 0.55 & 0.52 \\
+TextCNN & 0.36 (0.31) & 0.25 & 1.00 & 0.55 & 0.52 \\
+Ensemble (probability-weighted) & 0.32 (0.33) & 0.33 & 1.00 & 0.56 & 0.63 \\
+BiLSTM & 0.28 (0.32) & 0.37 & 1.00 & 0.55 & 0.59 \\
+LM net tone & 0.28 (0.29) & 0.33 & 1.00 & 0.50 & $-0.18$ \\
+Hawk/dove rule lexicon (published) & 0.05 (0.33) & 0.88 & 1.00 & 0.54 & 0.38 \\
+TF-IDF + logistic regression & 0.02 (0.35) & 0.95 & 1.00 & 0.54 & 0.50 \\
+LM dictionary + LR & 0.02 (0.29) & 0.94 & 1.00 & 0.50 & 0.14 \\
+TF-IDF + linear SVM & $-0.05$ (0.34) & 0.89 & 1.00 & 0.55 & 0.50 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize\raggedright
+Notes: Each row is a separate regression of the 30-minute change in the 2-year Treasury futures yield (bp) on the standardized tone surprise and the MP1 surprise (bp; specification B), 212 scheduled statements, February 2000 to September 2026, HC3 standard errors. $p$ (Holm): family-wise adjustment over all 11 measures, including the primary one. AUC: tone surprise vs.\ sign of the yield change (200 non-zero moves); every 95\% bootstrap interval includes 0.5 except XGBoost's. Last column: correlation of the tone level with the fed funds target.
+\end{table}

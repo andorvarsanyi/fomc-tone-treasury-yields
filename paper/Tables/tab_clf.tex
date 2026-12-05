@@ -1,0 +1,27 @@
+\begin{table}[ht]\centering\small
+\caption{Sentence classification on the published random splits (mean over three splits; s.d.\ in parentheses)}\label{tab:clf}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Family & Weighted F1 & Macro F1 & Accuracy \\
+\midrule
+Ensemble (soft vote) & Ensemble & 0.637 (0.015) & 0.614 & 0.641 \\
+TextCNN & Deep learning & 0.620 (0.013) & 0.592 & 0.625 \\
+TF-IDF + logistic regression & Classic ML & 0.601 (0.013) & 0.579 & 0.603 \\
+BiLSTM & Deep learning & 0.594 (0.033) & 0.569 & 0.593 \\
+TF-IDF + XGBoost & Classic ML & 0.588 (0.020) & 0.561 & 0.597 \\
+TF-IDF + linear SVM & Classic ML & 0.584 (0.019) & 0.560 & 0.587 \\
+Corrected rule lexicon (this study) & Dictionary & 0.562 (0.024) & 0.528 & 0.576 \\
+Hawk/dove rule lexicon (published) & Dictionary & 0.497 (0.005) & 0.459 & 0.498 \\
+Loughran--McDonald + LR & Dictionary & 0.450 (0.010) & 0.421 & 0.449 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Published results of \citet{shah2023} on the same test sets (not re-run here)}} \\
+RoBERTa-large \citep{liu2019} & Transformer & 0.711 (0.024) & -- & 0.711 \\
+RoBERTa-base & Transformer & 0.669 (0.026) & -- & 0.669 \\
+FLANG-RoBERTa \citep{shah2022} & Transformer & 0.645 (0.010) & -- & 0.641 \\
+BERT-base \citep{devlin2019} & Transformer & 0.632 (0.007) & -- & 0.634 \\
+FinBERT \citep{huang2023} & Transformer & 0.606 (0.009) & -- & 0.609 \\
+\midrule
+Always ``neutral'' (majority class) & -- & 0.314 & -- & -- \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}

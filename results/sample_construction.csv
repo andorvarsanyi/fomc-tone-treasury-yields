@@ -1,0 +1,9 @@
+sample,n
+"All main statements in the corpus, Feb 2000 – Sep 2026",225
+  of which scheduled,213
+  of which unscheduled,12
+Scheduled statements with a previous scheduled statement (tone surprise defined),212
+  ... and intraday JK data available  ->  MAIN intraday sample,212
+All statement days Feb 2000 – Dec 2022 (volatility comparison in notebook 01),195
+Scheduled statements Feb 2000 – Dec 2022 (daily-yield sample),183
+  ... with a tone surprise  ->  SECONDARY daily sample,182

@@ -1,0 +1,101 @@
+% !TEX root = ../main.tex
+
+\chapter{Results}\label{ch:results}
+
+\section{Stage 1: how well do the models classify stance?}
+
+Table~\ref{tab:clf} reports test performance on the published random splits, Figure~\ref{fig:clf} shows it graphically, and Table~\ref{tab:strict} adds the stricter evaluations.
+
+\input{Tables/tab_clf}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.86\textwidth]{02_model_comparison.png}
+\caption{Test weighted F1 (mean of three splits, $\pm1$ s.d.). Yellow bars are published scores, not models run in this study.}\label{fig:clf}
+\end{figure}
+
+\emph{First}, the published dictionaries are poor stance classifiers. They beat the majority-class baseline but are far behind every learned model: the paired bootstrap puts the gap between logistic regression and the published rule lexicon at 0.105 (95\% CI 0.073 to 0.136) and to the LM dictionary at 0.151. The LM lists measure sentiment, not stance. The published rule lexicon labels 44\% of truly hawkish sentences as dovish (Figure~\ref{fig:cm}), which follows from the inconsistent word lists described in Chapter~\ref{ch:method}. Much of this weakness is a coding problem rather than a problem of the dictionary idea: the corrected lexicon reaches 0.562, and its gap to logistic regression shrinks to 0.039 (95\% CI 0.008 to 0.071; McNemar tests do not reject on any single split).
+
+\emph{Second}, cheap learned models are on par with a fine-tuned FinBERT. Logistic regression (0.60), the TextCNN (0.62) and the ensemble (0.64) sit around FinBERT's published 0.61 and BERT-base's 0.63. Because only published scores exist for the transformers, these gaps cannot be tested; they are of the size of split-to-split variation. RoBERTa-large (0.71) remains clearly ahead.
+
+\emph{Third}, among my own models, combining helps a little. Pooled over the three splits, the ensemble beats logistic regression by 0.036 (95\% CI 0.016 to 0.058) and the TextCNN by 0.018 (0.002 to 0.034); the TextCNN vs.\ logistic regression gap is not significant (Table~\ref{tab:paired} in the appendix). Split by split the picture is weaker: the ensemble's edge over the TextCNN is significant on one of three splits and zero on another, so it should be read as small and only detectable when the splits are pooled. The ensemble's gains are largest in the hawkish class (F1 0.59 vs.\ 0.54 for logistic regression), and it is the best-calibrated model, with the lowest Brier score (0.48 vs.\ 0.51 to 0.54) and expected calibration error (0.03 vs.\ 0.06 to 0.14; Figure~\ref{fig:calib}).
+
+\emph{Fourth}, stricter evaluation lowers the levels but not the main ordering against the published dictionaries (Table~\ref{tab:strict}, Figure~\ref{fig:strict}). Removing exact and near duplicates costs the learned models 0.01 to 0.02 and the dictionaries less than 0.01, so duplicates did flatter the learned models slightly more. On the chronological split, trained only on 1996 to 2014, the learned models score 0.53 to 0.61: XGBoost drops most, while the SVM even improves on its random-split score. Every learned model stays ahead of the better published dictionary by at least 0.087 on the random splits, 0.074 on near-duplicate-free test sets and 0.044 on the chronological split. Against the corrected lexicon the margins are smaller (0.04 to 0.08 for the best models), and XGBoost falls below it on the chronological split (0.531 vs.\ 0.553). The ordering among the learned models is not stable across evaluations. Performance is similar across minutes, speeches and press conferences for the learned models (Figure~\ref{fig:src} in the appendix).
+
+\input{Tables/tab_strict}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{02_confusion_matrices.png}
+\caption{Confusion matrices on the test set of split 5768 (rows normalized to 100\%).}\label{fig:cm}
+\end{figure}
+
+\paragraph{A data-quality finding.} The minutes and press-conference files of \citet{shah2023} include a RoBERTa-large label for every sentence, from which their published document index is built. For the 1,343 unique sentences that are also hand-labeled, these labels agree with the human labels only 47.5\% of the time (weighted F1 0.48), far below the 0.71 reported for RoBERTa-large, although most of these sentences were part of its training data. Shifting labels by one row does not help, so this is not a simple misalignment. Nor is it a different label coding: of the six possible ways of mapping the three published codes onto dovish, hawkish and neutral, the original coding gives the highest agreement (47.5\%; the other five give 26\% to 35\%). I cannot determine the cause. I therefore treat the published index as a reference only, and no conclusion depends on it.
+
+\section{Tone indices}
+
+The learned measures produce indices that follow the policy cycle (Figure~\ref{fig:tonets}): high in 2000 and 2004 to 2006, sharply lower in 2001, 2008 and 2020, low at the zero lower bound, and rising again in 2022 and 2026. Their correlations with the fed funds target are 0.50 to 0.69 (ensemble 0.52), against $-0.18$ for LM net tone. Statement-to-statement changes of the learned measures are correlated with each other but much less with the dictionary measures (Figure~\ref{fig:corr} in the appendix).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\textwidth]{03_tone_timeseries.png}
+\caption{Standardized tone of FOMC statements (rate-decision sentence excluded; lines are three-meeting averages) and the fed funds target.}\label{fig:tonets}
+\end{figure}
+
+\section{Stage 2: do tone surprises move Treasury yields?}
+
+\paragraph{Primary hypothesis.} A one-standard-deviation hawkish surprise in the ensemble index goes with a \textbf{+0.52~bp} change in the 2-year Treasury futures yield in the 30-minute window (s.e.\ 0.32; 95\% CI $-0.11$ to $+1.16$; Table~\ref{tab:horse}). The two-sided $p$-value is 0.11 and the one-sided $p$-value for the pre-specified direction is 0.053, so the hypothesis is \textbf{not supported at the 5\% level}, although the sign is the expected one. For scale, the 30-minute 2-year move has a standard deviation of 4.8~bp; the MP1 surprise alone explains 9.6\% of its variance and the ensemble surprise adds 1.2 percentage points.
+
+\input{Tables/tab_horse}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.82\textwidth]{03_horse_race_intraday.png}
+\caption[Coefficient on the tone surprise, 30-minute 2-year yield]{Coefficient on the tone surprise, 30-minute 2-year yield, specification B, 95\% CI (HC3). Stars: $^{*}$ $p<0.1$, $^{**}$ $p<0.05$, $^{***}$ $p<0.01$, unadjusted.}\label{fig:horse}
+\end{figure}
+
+\paragraph{All measures.} Across the eleven measures the estimates range from $-0.05$ to $+0.62$~bp, and none survives the Holm adjustment over all eleven (Figure~\ref{fig:horse}). The ensemble-based measures and XGBoost have the largest estimates; logistic regression, the SVM and the dictionary-based sentence measures are close to zero. The differences between measures are themselves not significant: the paired bootstrap gives the ensemble a coefficient 0.50~bp larger than logistic regression (95\% CI $-0.01$ to $+1.03$) and smaller, insignificant margins over LM net tone, the published rule lexicon and the TextCNN (Table~\ref{tab:bdiff} in the appendix). Classification quality and market relevance are only loosely related: XGBoost is one of the weaker classifiers but has one of the larger coefficients, the TextCNN is the second-best classifier and has a mid-sized one, and the corrected lexicon, a clearly better classifier than the published one, has a coefficient of only 0.27 (Table~\ref{tab:rob}).
+
+\paragraph{Maturities and specifications.} Table~\ref{tab:reg} reports the ensemble across maturities and specifications. The estimate is largest at 2 years, smaller at 5 years and zero at 10 years (Figure~\ref{fig:term}), which is the maturity profile expected for news about the near-term policy path \citep{swanson2021}. Controlling for pc1, which contains the forward-looking part of the policy surprise, removes the 2-year effect ($-0.09$) and produces a marginally negative 5-year coefficient ($-0.39$, $p<0.1$). With seven tone coefficients in the table, one marginal result is unremarkable.
+
+\input{Tables/tab_reg}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.78\textwidth]{03_term_structure_intraday.png}
+\caption{Tone coefficient by maturity (specification B), 95\% CI.}\label{fig:term}
+\end{figure}
+
+\paragraph{Robustness.} Table~\ref{tab:rob} collects the checks. Most specifications that control only for the current-meeting surprise give a positive estimate between $+0.32$ and $+0.63$~bp. Two cross the 5\% threshold: dropping the five largest moves ($+0.63$, $p=0.04$) and using the tone \emph{level} instead of its change ($+0.61$, $p=0.02$). The others do not: HAC errors give $p=0.09$, the simple permutation test $p=0.10$ and the within-regime block permutation $p=0.12$ (Figure~\ref{fig:perm}); standardizing within regimes gives $+0.61$ ($p=0.05$). Three checks weaken the result. Excluding 2000 to 2002, when statements had only four or five sentences and one changed sentence moved $H_t$ a lot, halves the estimate ($+0.26$, $p=0.54$). Restricting the sample to 2000 to 2022, the period of the daily design, gives $+0.43$ ($p=0.20$). And adding FF4 or pc1 removes the effect. The unrestricted model rejects the restriction behind the change specification ($p=0.04$): the current level enters with $+0.69$ ($p=0.04$) and the previous level with only $-0.38$, so markets react more to where tone \emph{is} than a pure-surprise model implies. The overall pattern is a positive but weak and fragile association.
+
+\input{Tables/tab_rob}
+
+\paragraph{Regimes.} In the fully interacted regression the tone slope is $+0.40$ (s.e.\ 0.43) before 2008, $+0.11$ (0.50) at the zero lower bound and $+2.04$ (0.88, $p=0.02$) after 2015, but the Wald test does not reject equal slopes ($p=0.15$; Figure~\ref{fig:regimes}). Rolling 48-statement windows drift up after 2015; 9 of 165 windows are nominally significant and none after the Benjamini--Hochberg adjustment (Figure~\ref{fig:roll} in the appendix). The evidence for a stronger effect in the recent tightening cycle is therefore suggestive, not established. (The first version reported significant rolling windows; with the corrected surprise construction and adjustment, they do not survive.)
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.7\textwidth]{03_regimes.png}
+\caption{Ensemble tone slope by pre-defined regime (fully interacted model), 95\% CI.}\label{fig:regimes}
+\end{figure}
+
+\paragraph{Policy news, information or path news?} In the 30-minute window, 133 statements moved rates and stocks in opposite directions (the policy-news pattern) and 67 in the same direction (the information pattern; Figure~\ref{fig:quad}). The tone surprise is related neither to the S\&P 500 move nor to the JK monetary-policy or information shocks (all $p>0.16$; Table~\ref{tab:info}). This test is blunt for a reason that lies in the labels: the hawkish class includes both policy-stance sentences (``further tightening may be appropriate'') and outlook sentences (``growth was solid''), so a tone index blends the two kinds of news by construction. The path-news test is sharper. The ensemble tone surprise predicts the part of pc1 that MP1 does not explain ($+0.73$~bp per s.d., $p=0.03$) and, more weakly, the corresponding part of FF4 ($+0.44$, $p=0.06$); the LM and TF-IDF measures do not. This supports the reading that tone is \emph{part of} the forward-looking surprise, which explains why controlling for pc1 or FF4 removes the yield coefficient.
+
+\input{Tables/tab_info}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.62\textwidth]{03_policy_vs_information_quadrants.png}
+\caption{30-minute moves in the 2-year yield and the S\&P 500, colored by the ensemble tone surprise.}\label{fig:quad}
+\end{figure}
+
+\section{Size of the change: rewording}
+
+In the 30-minute window, wording dissimilarity has a small, insignificant association with the size of the 2-year move ($+0.29$~bp per s.d., $p=0.26$; block permutation $p=0.33$). It falls to $0.11$ with regime dummies and turns negative when the size of the path surprise $|$pc1$|$ is controlled for (Figure~\ref{fig:dis}). None of the absolute tone changes $|\Delta H_t|$ is significant after adjustment.
+
+In the daily data of the first version, the association is larger ($+0.69$, $p=0.07$ in the corrected construction) and is concentrated on days \emph{without} a press conference ($+0.99$, $p=0.02$, $n=119$), not on press-conference days (Table~\ref{tab:dd}). The press conference therefore does not explain the daily result. Either markets digest rewording over more than 20 minutes, or the daily association reflects other news on those days; these data cannot separate the two. Either way, the first version's headline finding that ``markets react to rewording'' does not hold in the clean window, and is best described as an association in daily data.
+
+\input{Tables/tab_dd}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{03_wording_change_volatility.png}
+\caption{Left: lexical dissimilarity vs.\ the absolute 30-minute 2-year move. Right: coefficients of the dissimilarity measures and the absolute tone changes, 95\% CI.}\label{fig:dis}
+\end{figure}
+
+\section{Secondary design and extensions}
+
+\paragraph{Daily par yields, 2000 to 2022.} With scheduled-to-scheduled surprises and the rate change as control, no tone measure is significant (estimates $-0.62$ to $+1.05$~bp; all Holm-adjusted $p\ge0.77$; Table~\ref{tab:daily} and Figure~\ref{fig:daily} in the appendix). Adding the JK MP1 surprise as a further control changes nothing (ensemble $+0.19$, $p=0.75$), nor does the flagged 3-month bill control. The day-before placebo coefficient, which was significant in the first version ($p=0.008$), is not ($p=0.37$): that result was an artifact of differencing against unscheduled statements. No coefficient on days $t-2$ to $t+2$ is significant after adjustment (Figure~\ref{fig:placebo} in the appendix).
+
+\paragraph{Minutes and press conferences.} For 183 minutes releases and 60 press conferences (daily yields), I estimate 24 coefficients (six measures, two document types, 2- and 10-year yields). One is significant at 5\% before adjustment and none after: a more positive LM tone of the Chair goes with a higher 2-year yield ($+1.4$~bp per s.d., $p=0.03$), the sign \citet{schmeling2025} report for the ECB. The published RoBERTa-large index shows no effect (Figure~\ref{fig:ext} in the appendix).
