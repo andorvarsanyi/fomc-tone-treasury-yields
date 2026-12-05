@@ -1,3 +1,5 @@
+📄 **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (IMRAD, ZHAW thesis layout, about 40 pages with appendix, 35 references). LaTeX sources in [`paper/`](paper/).
+
 # Does the tone of FOMC statements move Treasury yields?
 
 **Dictionary vs. machine-learning vs. deep-learning measures of central bank tone, with a high-frequency event study (2000–2026)**
@@ -19,8 +21,6 @@ When the Federal Reserve's statement sounds more **hawkish** than the previous o
 
 ![Model comparison](figures/02_model_comparison.png)
 ![Tone surprises and the 30-minute 2-year yield move](figures/03_horse_race_intraday.png)
-
-📄 **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (IMRAD, ZHAW thesis layout, about 40 pages with appendix, 35 references). LaTeX sources in [`paper/`](paper/).
 
 ---
 
